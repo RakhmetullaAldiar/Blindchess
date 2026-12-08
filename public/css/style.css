@@ -372,7 +372,7 @@ html.high-contrast .engine-line { border: 2px solid #fff; }
 .review-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .review-table th, .review-table td { padding: .35rem .3rem; border-bottom: 1px solid var(--line); text-align: center; }
 .review-table th[scope="row"] { text-align: left; font-weight: 600; }
-.review-table thead th { color: var(--muted); font-weight: 700; overflow-wrap: anywhere; }
+.review-table thead th { color: var(--muted); font-weight: 700; overflow-wrap: break-word; hyphens: auto; }
 .review-table .accuracy-row td { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
 
 /* Анализ: карточка партии и загрузка PGN. */

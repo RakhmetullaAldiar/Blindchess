@@ -426,17 +426,19 @@ function terminalEval(current) {
 }
 
 function scheduleAnalysis() {
-  clearTimeout(analysisTimer);
   const current = game();
   const key = evalKey();
   const reviewing = mode === 'analysis' && busy;
   if (!evalVisible() || (mode === 'analysis' && !liveEnabled) || reviewing) {
+    clearTimeout(analysisTimer);
     live.cancel();
     // live: false — позицию ещё нужно будет посчитать, когда анализ снова станет доступен.
     if (evalState.key !== key || evalState.live) evalState = { key, fen: current.fen(), line: reviewEvalFor(analysisIndex), lines: [], depth: 0, done: false, live: false };
     return;
   }
+  // Позиция уже считается (или запуск уже запланирован) — повторные перерисовки его не отменяют.
   if (evalState.key === key && evalState.live) return;
+  clearTimeout(analysisTimer);
   if (current.isGameOver()) {
     live.cancel();
     evalState = { key, fen: current.fen(), line: terminalEval(current), lines: [], depth: 0, done: true, live: true };

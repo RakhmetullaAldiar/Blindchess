@@ -20,7 +20,7 @@ export function applySettings(settings) {
   const root = document.documentElement;
   root.style.setProperty('--text-scale', String(settings.textScale));
   root.classList.toggle('high-contrast', settings.highContrast);
-  root.classList.toggle('text-large', settings.textScale >= 1.5);
+  root.classList.toggle('text-large', settings.textScale >= 1.25);
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) themeColor.content = settings.highContrast ? '#000000' : '#161a23';
 }
