@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+# Сборка для GitHub Pages (создаётся в GitHub Actions)
+_site/
+# Старая версия на SQLite и локальные настройки редактора
+legacy/
+.claude/

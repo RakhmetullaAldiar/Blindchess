@@ -1,0 +1,37 @@
+Blindchess — используемые компоненты
+
+В браузере:
+
+chess.js 1.4.0 — BSD-2-Clause
+https://github.com/jhlywa/chess.js
+Полный текст лицензии: /engine/chess-js-LICENSE.txt
+
+Socket.IO client 4.8 — MIT
+https://github.com/socketio/socket.io
+
+Stockfish.js 18.0.8 / Stockfish 18 — GNU GPL v3
+Авторы: Nathan Rugg, команда Stockfish, Chess.com.
+Движок запускается отдельно в браузерном Web Worker.
+Файлы stockfish-18-lite-single.js и stockfish-18-lite-single.wasm поставляются без изменений.
+Лицензия GPL: /engine/COPYING.txt
+Соответствующие исходники и инструкции сборки:
+https://github.com/nmrugg/stockfish.js/tree/93c994592dcf3b4b21052ab925e9b534df9c0918
+Архив соответствующих исходников:
+https://github.com/nmrugg/stockfish.js/archive/93c994592dcf3b4b21052ab925e9b534df9c0918.tar.gz
+Сборка Lite Single: node build.js --single-threaded --lite -f
+
+На сервере (Node.js):
+
+Express 5 — MIT — https://expressjs.com
+Socket.IO 4.8 — MIT — https://socket.io
+Mongoose 9 — MIT — https://mongoosejs.com
+jsonwebtoken 9 — MIT — https://github.com/auth0/node-jsonwebtoken
+bcryptjs 3 — BSD-3-Clause — https://github.com/dcodeIO/bcrypt.js
+helmet 8 — MIT — https://helmetjs.github.io
+express-rate-limit 8 — MIT — https://github.com/express-rate-limit/express-rate-limit
+
+Данные:
+
+База задач Lichess — CC0 1.0 (общественное достояние)
+https://database.lichess.org/#puzzles
+Отобранные задачи хранятся в data/puzzles.json; в каждой задаче есть ссылка на исходную партию Lichess.

@@ -1,0 +1,36 @@
+{
+  "name": "blindchess",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Blindchess — доступные шахматы на слух: игра со Stockfish и с людьми онлайн. Node.js, Express, MongoDB, JWT, Socket.io",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node scripts/seed.js",
+    "puzzles:build": "node scripts/build-puzzles.js",
+    "puzzles:import": "node scripts/import-puzzles.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "build:pages": "node scripts/build-pages.js",
+    "preview:pages": "node scripts/serve-pages.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "chess.js": "1.4.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  }
+}

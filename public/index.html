@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161a23">
+  <meta name="description" content="Blindchess — доступные шахматы на слух: игра с компьютером и с людьми онлайн, озвучка ходов, крупный текст и высокий контраст.">
+  <title>Blindchess — шахматы на слух</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к игре</a>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Навигация и настройки">
+      <div class="topbar">
+        <a class="brand" href="./" aria-label="Blindchess — главная">
+          <span class="brand-mark" aria-hidden="true">♞&#xFE0E;</span>
+          <span class="brand-text">Blindchess<small>Шахматы на слух</small></span>
+        </a>
+        <button id="account" class="account-button" type="button" aria-haspopup="dialog">
+          <span id="account-avatar" class="avatar" aria-hidden="true">?</span>
+          <span class="account-text"><strong id="account-name">Войти</strong><small id="account-meta">Вход и регистрация</small></span>
+        </button>
+        <button id="settings-toggle" class="icon-button settings-toggle" type="button" aria-expanded="false" aria-controls="settings" aria-label="Настройки доступности" title="Настройки доступности">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h11M18 6h3M3 12h3M10 12h11M3 18h13M20 18h1"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></g></svg>
+        </button>
+      </div>
+
+      <nav class="mode-nav" aria-label="Разделы приложения">
+        <button type="button" data-mode="home" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></g></svg>
+          <span class="label-long">Главная</span><span class="label-short">Главная</span>
+        </button>
+        <button type="button" data-mode="play" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></svg>
+          <span class="label-long">С компьютером</span><span class="label-short">Компьютер</span>
+        </button>
+        <button type="button" data-mode="online" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.5 4.5 2.9 4.5 5.8"/></g></svg>
+          <span class="label-long">Онлайн-игра</span><span class="label-short">Онлайн</span>
+        </button>
+        <button type="button" data-mode="analysis" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 15l3.5-4 3 3L20 7"/></g></svg>
+          <span class="label-long">Анализ партий</span><span class="label-short">Анализ</span>
+        </button>
+        <button type="button" data-mode="learn" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5L12 4l10 4.5L12 13z"/><path d="M6.5 10.8V16c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-5.2"/></g></svg>
+          <span class="label-long">Задачи и уроки</span><span class="label-short">Задачи</span>
+        </button>
+      </nav>
+
+      <div id="settings-backdrop" class="backdrop" hidden></div>
+      <section id="settings" class="settings" aria-labelledby="settings-heading">
+        <div class="settings-head">
+          <h2 id="settings-heading">Доступность</h2>
+          <button id="settings-close" class="icon-button settings-close" type="button" aria-label="Закрыть настройки">×</button>
+        </div>
+        <fieldset class="scale-field">
+          <legend id="text-scale-legend">Размер текста</legend>
+          <div class="segmented">
+            <label><input type="radio" name="text-scale" value="1"><span>100%</span></label>
+            <label><input type="radio" name="text-scale" value="1.25"><span>125%</span></label>
+            <label><input type="radio" name="text-scale" value="1.5"><span>150%</span></label>
+            <label><input type="radio" name="text-scale" value="1.75"><span>175%</span></label>
+          </div>
+        </fieldset>
+        <div class="switches">
+          <label class="switch"><input type="checkbox" id="high-contrast" role="switch"><span class="switch-track" aria-hidden="true"></span><span>Высокая контрастность</span></label>
+          <label class="switch"><input type="checkbox" id="contrast-board" role="switch" aria-describedby="contrast-board-help"><span class="switch-track" aria-hidden="true"></span><span>Контрастная доска</span></label>
+          <p id="contrast-board-help" class="muted small switch-help">Чёрно-белые клетки вместо деревянных. При высокой контрастности доска контрастная всегда.</p>
+          <label class="switch"><input type="checkbox" id="highlight-moves" role="switch"><span class="switch-track" aria-hidden="true"></span><span>Подсветка возможных ходов</span></label>
+          <label class="switch"><input type="checkbox" id="highlight-last" role="switch"><span class="switch-track" aria-hidden="true"></span><span>Подсветка последнего хода и шаха</span></label>
+          <label class="switch"><input type="checkbox" id="voice" role="switch"><span class="switch-track" aria-hidden="true"></span><span>Голосовое сопровождение</span></label>
+          <label class="switch"><input type="checkbox" id="cell-voice" role="switch"><span class="switch-track" aria-hidden="true"></span><span>Озвучивать клетки при фокусе</span></label>
+          <label class="switch"><input type="checkbox" id="hover-voice" role="switch" aria-describedby="hover-voice-help"><span class="switch-track" aria-hidden="true"></span><span>Озвучивать горячие клавиши при наведении</span></label>
+          <p id="hover-voice-help" class="muted small switch-help">Наведите курсор или перейдите клавишей Tab к кнопке — голос назовёт её горячую клавишу. Работает при включённом голосовом сопровождении.</p>
+        </div>
+        <label for="speech-rate" class="field-label">Скорость речи: <output id="rate-value" for="speech-rate">1</output></label>
+        <input id="speech-rate" type="range" min="0.6" max="1.5" step="0.1" value="1">
+        <button id="help" class="secondary full" type="button">Помощь и горячие клавиши</button>
+        <p id="settings-sync" class="muted small settings-note">Настройки сохраняются в этом браузере.</p>
+      </section>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <p id="static-banner" class="static-banner" role="note" hidden>Это демо-версия на GitHub Pages: игра с компьютером, анализ, задачи и все настройки доступности работают прямо в браузере. Вход в аккаунт, онлайн-игра с людьми и сохранение партий требуют сервера Node.js и MongoDB — <a id="static-readme" href="#">как запустить полную версию</a>.</p>
+      <section id="home" class="home" aria-labelledby="home-title" hidden>
+        <div class="hero">
+          <div class="hero-text">
+            <p class="eyebrow" data-read>Шахматы, доступные каждому</p>
+            <h1 id="home-title" tabindex="-1" data-read>Играйте в шахматы на слух</h1>
+            <p class="lead" data-read>Blindchess — шахматный сайт для всех, в том числе для незрячих и слабовидящих игроков. Каждый ход озвучивается, доской можно управлять с клавиатуры, а интерфейс подстраивается под ваше зрение: крупный текст, высокая контрастность и подсветка ходов.</p>
+            <div class="hero-actions">
+              <button id="home-play" class="primary large" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                Играть
+              </button>
+              <button id="home-read" class="secondary large" type="button" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></g></svg>
+                <span id="home-read-label">Озвучить страницу</span>
+              </button>
+            </div>
+            <p class="muted small">Кнопка «Озвучить страницу» читает вслух весь текст главной страницы, абзац за абзацем. Нажмите её ещё раз, чтобы остановить чтение.</p>
+          </div>
+          <div class="hero-board" aria-hidden="true">
+            <span>♜&#xFE0E;</span><span></span><span>♝&#xFE0E;</span><span>♛&#xFE0E;</span>
+            <span></span><span>♟&#xFE0E;</span><span></span><span>♞&#xFE0E;</span>
+            <span>♘&#xFE0E;</span><span></span><span>♙&#xFE0E;</span><span></span>
+            <span>♖&#xFE0E;</span><span>♕&#xFE0E;</span><span></span><span>♔&#xFE0E;</span>
+          </div>
+        </div>
+
+        <section class="home-section" aria-labelledby="features-title">
+          <h2 id="features-title" data-read>Что умеет Blindchess</h2>
+          <ul class="feature-grid">
+            <li class="feature"><h3 data-read>Игра с компьютером</h3><p data-read>Соперник — шахматный движок Stockfish 18. Пять уровней сложности, подсказки, отмена хода и шкала оценки позиции.</p></li>
+            <li class="feature"><h3 data-read>Игра с людьми онлайн</h3><p data-read>Лобби игроков, быстрый поиск соперника, приглашения и рейтинг. Ходы соперника озвучиваются сразу, как только он их сделал.</p></li>
+            <li class="feature"><h3 data-read>Анализ партий</h3><p data-read>Шкала преимущества, как на больших шахматных сайтах, лучшие ходы Stockfish со стрелками на доске и разбор ошибок с точностью игры.</p></li>
+            <li class="feature"><h3 data-read>Задачи и уроки</h3><p data-read>Тысячи задач из открытой базы Lichess: мат в один, два и три хода, вилки, связки, эндшпиль. Сложность — от новичка до мастера.</p></li>
+            <li class="feature"><h3 data-read>Голос и клавиатура</h3><p data-read>Озвучка ходов и клеток, ввод ходов текстом, например «e2 e4», и горячие клавиши для всех главных действий.</p></li>
+            <li class="feature"><h3 data-read>Удобно для зрения</h3><p data-read>Текст до 175 процентов, высокая контрастность, подсветка возможных и последних ходов. Настройки сохраняются в аккаунте.</p></li>
+          </ul>
+        </section>
+
+        <section class="home-section" aria-labelledby="howto-title">
+          <h2 id="howto-title" data-read>Как играть без зрения</h2>
+          <ol class="steps">
+            <li data-read>Включите голосовое сопровождение в разделе «Доступность» или сочетанием клавиш Alt и S.</li>
+            <li data-read>Нажмите Tab, чтобы перейти к доске, и перемещайтесь по клеткам стрелками. Включите озвучку клеток, чтобы слышать каждую клетку.</li>
+            <li data-read>Нажмите Enter на своей фигуре, а затем на клетке, куда хотите пойти. Или просто введите ход текстом в поле под доской.</li>
+            <li data-read>Alt и V прочитает расположение всех фигур, Alt и R повторит последнее сообщение, Alt и E назовёт оценку позиции.</li>
+          </ol>
+        </section>
+
+        <section class="home-section" aria-labelledby="start-title">
+          <h2 id="start-title" data-read>С чего начать</h2>
+          <div class="start-grid">
+            <button type="button" class="start-card" data-go="play"><strong>Сыграть с компьютером</strong><span>Без часов и спешки</span></button>
+            <button type="button" class="start-card" data-go="online"><strong>Найти соперника онлайн</strong><span>Нужен аккаунт</span></button>
+            <button type="button" class="start-card" data-go="learn"><strong>Решать задачи</strong><span>По темам и сложности</span></button>
+            <button type="button" class="start-card" data-go="analysis"><strong>Разобрать партию</strong><span>Оценка и лучшие ходы</span></button>
+          </div>
+        </section>
+      </section>
+
+      <header id="page-header" class="page-header">
+        <p id="page-eyebrow" class="eyebrow">ИГРА СО STOCKFISH</p>
+        <h1 id="page-title" tabindex="-1">Игра с компьютером</h1>
+        <p id="page-subtitle" class="muted subtitle">Тренируйтесь со Stockfish в своём темпе и слушайте каждый ход.</p>
+      </header>
+
+      <div id="workspace" class="workspace">
+        <section class="board-area" aria-labelledby="board-heading">
+          <div class="player-bar">
+            <span id="opponent-avatar" class="avatar" aria-hidden="true">♞</span>
+            <div class="player-info"><strong id="opponent">Stockfish 18</strong><small id="opponent-detail">Вы играете белыми</small></div>
+            <span id="game-badge" class="badge">Ваш ход</span>
+          </div>
+          <div class="board-heading">
+            <h2 id="board-heading">Позиция на доске</h2>
+            <button id="read-summary" class="icon-button" type="button" aria-label="Озвучить последний ход и очередь игры" title="Озвучить последний ход и очередь игры">
+              <svg class="icon icon-speak" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></g></svg>
+              <svg class="icon icon-stop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <p id="board-instructions" class="sr-only">Стрелки перемещают фокус по клеткам. Enter или Пробел выбирает фигуру и клетку назначения. Escape отменяет выбор. Alt+V читает все фигуры.</p>
+          <div class="board-wrap">
+            <div id="eval-bar" class="eval-bar" role="img" aria-label="Шкала оценки позиции" hidden>
+              <div id="eval-fill" class="eval-fill"></div>
+              <span id="eval-text" class="eval-text">0.0</span>
+            </div>
+            <div id="board" class="board theme-wood" role="grid" aria-label="Шахматная доска" aria-describedby="board-instructions"></div>
+          </div>
+          <p id="eval-summary" class="eval-summary" hidden></p>
+          <div class="board-footer">
+            <strong id="position-status">Ход белых</strong>
+            <button id="flip" class="text-button" type="button">Развернуть доску</button>
+          </div>
+
+          <div id="draw-offer" class="offer" role="group" aria-labelledby="draw-offer-text" hidden>
+            <p id="draw-offer-text">Соперник предлагает ничью.</p>
+            <div class="action-row"><button id="draw-accept" class="primary" type="button">Принять ничью</button><button id="draw-decline" class="secondary" type="button">Отклонить</button></div>
+          </div>
+
+          <form id="move-form" class="move-form">
+            <div><label for="move-input">Введите ход</label><input id="move-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например, e2 e4" aria-describedby="move-help"></div>
+            <div><label for="promotion">Превращение</label><select id="promotion"><option value="q">Ферзь</option><option value="r">Ладья</option><option value="b">Слон</option><option value="n">Конь</option></select></div>
+            <button id="submit-move" class="primary">Сделать ход</button>
+          </form>
+          <p id="move-help" class="muted small">Можно вводить координаты или запись SAN: e2 e4, e4, Nf3. Для превращения: e7 e8 n.</p>
+
+          <div id="play-actions" class="action-row">
+            <button id="undo" class="secondary" type="button">Отменить ход</button>
+            <button id="hint" class="secondary" type="button">Подсказка</button>
+            <button id="save" class="secondary" type="button">Сохранить партию</button>
+            <button id="analyze-play" class="secondary" type="button">Разобрать партию</button>
+            <button id="export" class="secondary" type="button">Скачать PGN</button>
+          </div>
+          <div id="puzzle-actions" class="action-row" hidden>
+            <button id="puzzle-hint" class="secondary" type="button">Подсказка</button>
+            <button id="puzzle-solution" class="secondary" type="button">Показать решение</button>
+            <button id="retry-puzzle" class="secondary" type="button">Заново</button>
+            <button id="next-puzzle-inline" class="primary" type="button">Следующая задача</button>
+          </div>
+          <div id="online-actions" class="action-row" hidden>
+            <button id="offer-draw" class="secondary" type="button">Предложить ничью</button>
+            <button id="resign" class="secondary danger" type="button">Сдаться</button>
+          </div>
+          <div id="analysis-navigation" class="action-row" hidden>
+            <button id="first-position" class="secondary" type="button" aria-label="Начальная позиция">|←</button>
+            <button id="previous-position" class="secondary" type="button" aria-label="Предыдущая позиция">←</button>
+            <strong id="analysis-counter">0 / 0</strong>
+            <button id="next-position" class="secondary" type="button" aria-label="Следующая позиция">→</button>
+            <button id="last-position" class="secondary" type="button" aria-label="Последняя позиция">→|</button>
+            <button id="evaluate-position" class="secondary" type="button">Озвучить оценку</button>
+          </div>
+          <p id="notification" class="notification" role="status" aria-live="polite" aria-atomic="true">Выберите фигуру или введите ход. Озвучку можно включить в настройках доступности.</p>
+        </section>
+
+        <aside class="right-column" aria-label="Инструменты раздела">
+          <section id="play-panel" class="panel" aria-labelledby="play-heading">
+            <p class="eyebrow">НОВАЯ ПАРТИЯ</p>
+            <h2 id="play-heading">Игра в вашем темпе</h2>
+            <label for="player-color">Ваш цвет</label>
+            <select id="player-color"><option value="w">Белые — первый ход</option><option value="b">Чёрные</option></select>
+            <label for="level">Уровень Stockfish</label>
+            <select id="level" aria-describedby="level-help"><option value="1">1 — Начинающий</option><option value="2" selected>2 — Осваиваю основы</option><option value="3">3 — Уверенный</option><option value="4">4 — Сильный</option><option value="5">5 — Максимальный</option></select>
+            <p id="level-help" class="muted small field-help">Уровень меняется сразу, даже посреди партии. Клавиши: Alt + ↑ / Alt + ↓.</p>
+            <button id="new-game" class="primary full" type="button">Начать новую партию</button>
+            <label class="switch spaced"><input type="checkbox" id="show-eval" role="switch"><span class="switch-track" aria-hidden="true"></span><span>Показывать шкалу оценки позиции</span></label>
+            <p class="muted small">Без часов и спешки. Правила ходов проверяет chess.js. Шкала показывает, у кого преимущество, — как на chess.com.</p>
+          </section>
+
+          <section id="online-panel" class="panel" aria-labelledby="online-heading" hidden>
+            <p class="eyebrow">ИГРА С ЛЮДЬМИ</p>
+            <h2 id="online-heading">Онлайн-лобби</h2>
+            <div id="online-guest">
+              <p>Чтобы играть с другими людьми, войдите в аккаунт или зарегистрируйтесь.</p>
+              <button id="online-login" class="primary full" type="button">Войти или зарегистрироваться</button>
+            </div>
+            <div id="online-main" hidden>
+              <p id="connection-status" class="connection" data-state="connecting">Подключение к серверу…</p>
+              <div id="online-lobby">
+                <button id="quick-match" class="primary full" type="button" aria-pressed="false">Быстрая игра</button>
+                <p id="queue-status" class="muted small" aria-live="polite"></p>
+                <div id="outgoing-invite" class="offer" hidden>
+                  <p id="outgoing-text"></p>
+                  <button id="cancel-invite" class="secondary" type="button">Отменить приглашение</button>
+                </div>
+                <label for="invite-color">Ваш цвет при приглашении</label>
+                <select id="invite-color"><option value="random">Случайный</option><option value="w">Белые</option><option value="b">Чёрные</option></select>
+                <h3 id="players-heading">Игроки в сети <span id="players-count" class="count"></span></h3>
+                <p id="players-empty" class="muted small">Кроме вас, никого нет. Откройте сайт в другом браузере и войдите вторым аккаунтом.</p>
+                <ul id="players" class="player-list" aria-labelledby="players-heading"></ul>
+              </div>
+              <div id="online-game-info" hidden>
+                <dl class="facts">
+                  <dt>Белые</dt><dd id="online-white"></dd>
+                  <dt>Чёрные</dt><dd id="online-black"></dd>
+                </dl>
+                <p id="opponent-presence" class="presence"></p>
+                <div id="online-result" hidden>
+                  <p id="online-result-text" class="result"></p>
+                  <button id="back-to-lobby" class="primary full" type="button">Вернуться в лобби</button>
+                  <button id="analyze-online" class="secondary full" type="button">Разобрать партию</button>
+                </div>
+              </div>
+            </div>
+            <div class="leaderboard-block">
+              <h3 id="leaderboard-heading">Рейтинг игроков</h3>
+              <ol id="leaderboard" class="leaderboard" aria-labelledby="leaderboard-heading"></ol>
+            </div>
+          </section>
+
+          <section id="analysis-panel" class="panel" aria-labelledby="analysis-heading" hidden>
+            <p class="eyebrow">РАЗБОР</p>
+            <h2 id="analysis-heading">Партия</h2>
+            <div id="game-info" class="game-info">
+              <p id="game-players" class="game-players">Партия не открыта</p>
+              <p id="game-meta" class="muted small">Откройте партию из профиля («Онлайн-партии» или «Сохранённые партии»), загрузите PGN ниже или просто анализируйте начальную позицию.</p>
+              <button id="delete-saved" class="secondary danger compact" type="button" hidden>Удалить из сохранённых</button>
+            </div>
+            <button id="analyze-game" class="primary full" type="button">Обзор партии: оценить все ходы</button>
+            <button id="cancel-analysis" class="secondary full" type="button" hidden>Остановить обзор</button>
+            <progress id="analysis-progress" value="0" max="1" aria-label="Прогресс обзора партии" hidden></progress>
+            <p id="evaluation" class="evaluation" aria-live="polite"></p>
+            <details id="pgn-import" class="import">
+              <summary>Загрузить свою партию (PGN)</summary>
+              <label for="pgn-input">Текст партии в формате PGN</label>
+              <textarea id="pgn-input" rows="5" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 a6"></textarea>
+              <label for="pgn-file">Или файл PGN</label>
+              <input id="pgn-file" type="file" accept=".pgn,.txt">
+              <button id="load-pgn" class="secondary full" type="button">Открыть партию</button>
+              <p class="muted small">До 300 полуходов. Партии из профиля открываются без этого поля.</p>
+            </details>
+          </section>
+
+          <section id="lines-panel" class="panel" aria-labelledby="lines-heading" hidden>
+            <div class="panel-head">
+              <h2 id="lines-heading">Лучшие ходы Stockfish</h2>
+              <span id="lines-depth" class="muted small"></span>
+            </div>
+            <label class="switch"><input type="checkbox" id="engine-on" role="switch" checked><span class="switch-track" aria-hidden="true"></span><span>Анализировать текущую позицию</span></label>
+            <ol id="engine-lines" class="engine-lines" aria-label="Варианты Stockfish"></ol>
+            <p id="lines-empty" class="muted small">Stockfish считает позицию…</p>
+            <button id="speak-best" class="secondary full" type="button">Озвучить оценку и лучший ход</button>
+          </section>
+
+
+          <section id="learn-panel" class="panel" aria-labelledby="learn-heading" hidden>
+            <p class="eyebrow">ТРЕНИРОВКА ТАКТИКИ</p>
+            <h2 id="learn-heading">Задачи</h2>
+            <label for="puzzle-theme">Тема</label>
+            <select id="puzzle-theme">
+              <option value="beginner">Первые шаги — 4 задачи с подсказками</option>
+              <option value="">Любая тема</option>
+            </select>
+            <label for="puzzle-level">Сложность</label>
+            <select id="puzzle-level">
+              <option value="">Любая</option>
+            </select>
+            <button id="next-puzzle" class="primary full" type="button">Новая задача</button>
+            <div id="puzzle-list" class="stack spaced"></div>
+            <div id="puzzle-card" class="puzzle-card">
+              <p id="puzzle-title" class="puzzle-title"></p>
+              <p id="puzzle-meta" class="muted small"></p>
+              <p id="puzzle-status" class="puzzle-status"></p>
+            </div>
+            <p id="learning-progress" class="muted small"></p>
+            <p id="puzzle-credit" class="muted small" hidden>Задачи — из открытой базы <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess</a> (CC0). <a id="puzzle-source" href="#" target="_blank" rel="noopener">Партия, из которой взята задача</a>.</p>
+          </section>
+
+          <section class="panel history-panel" aria-labelledby="history-heading">
+            <h2 id="history-heading">Ходы партии</h2>
+            <p id="history-empty" class="muted small">Здесь появится история ходов.</p>
+            <ol id="history" class="history-list" aria-labelledby="history-heading"></ol>
+          </section>
+
+          <section id="review-panel" class="panel" aria-labelledby="review-heading" hidden>
+            <h2 id="review-heading">Обзор партии</h2>
+            <svg id="eval-graph" class="eval-graph" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="График оценки по ходам партии"></svg>
+            <table class="review-table">
+              <caption class="sr-only">Точность и классы ходов</caption>
+              <thead><tr><th scope="col"></th><th scope="col" id="review-white">Белые</th><th scope="col" id="review-black">Чёрные</th></tr></thead>
+              <tbody id="review-body"></tbody>
+            </table>
+            <p class="muted small">Точность считается по формуле Lichess из потерь вероятности победы. Классы ходов — как в обзоре партии chess.com.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section id="lessons-panel" class="panel" aria-labelledby="lessons-heading" hidden>
+        <p class="eyebrow">НАЧНИТЕ С ОСНОВ</p>
+        <h2 id="lessons-heading">Короткие уроки</h2>
+        <label for="lesson-select">Выберите урок</label>
+        <select id="lesson-select"></select>
+        <h3 id="lesson-title"></h3>
+        <p id="lesson-text"></p>
+        <button id="read-lesson" class="secondary" type="button">Прослушать урок</button>
+      </section>
+
+      <footer class="footer"><span>Blindchess · Доступные шахматы на слух</span><a href="licenses.txt">Лицензии библиотек</a></footer>
+    </main>
+  </div>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title">Игра без мыши</h2><button class="icon-button close-dialog" type="button" aria-label="Закрыть справку">×</button></div>
+    <p>Нажмите Tab, чтобы перейти к доске. Выберите свою фигуру, затем клетку назначения. Ходы можно вводить и текстом.</p>
+    <p class="muted small">Наведите курсор на строку или перейдите к ней клавишей Tab — голос назовёт клавишу и действие (если включено голосовое сопровождение).</p>
+    <div id="shortcut-list" class="shortcut-list"></div>
+    <div class="action-row"><button id="read-all" class="secondary" type="button">Озвучить все фигуры</button><button id="stop-speech" class="secondary" type="button">Остановить речь</button></div>
+    <p class="muted small">В онлайн-партии ходы соперника озвучиваются автоматически, если включено голосовое сопровождение. В NVDA/JAWS включите режим взаимодействия, чтобы управлять доской стрелками. Если голоса накладываются, отключите озвучку клеток. Русский голос зависит от браузера и установленных голосов системы.</p>
+  </dialog>
+
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <div class="dialog-heading"><h2 id="account-title">Аккаунт</h2><button class="icon-button close-dialog" type="button" aria-label="Закрыть окно аккаунта">×</button></div>
+    <div id="auth-area">
+      <div class="action-row tabs">
+        <button id="login-tab" class="secondary" type="button" aria-pressed="true">Вход</button>
+        <button id="register-tab" class="secondary" type="button" aria-pressed="false">Регистрация</button>
+      </div>
+      <form id="auth-form">
+        <div id="login-field">
+          <label for="auth-login">Почта или имя игрока</label>
+          <input id="auth-login" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254">
+        </div>
+        <div id="username-field" hidden>
+          <label for="auth-username">Имя игрока</label>
+          <input id="auth-username" autocomplete="username" autocapitalize="off" spellcheck="false" minlength="3" maxlength="24" aria-describedby="username-help">
+          <p id="username-help" class="muted small">От 3 до 24 символов: буквы, цифры, «_» и «-». Его увидят соперники.</p>
+        </div>
+        <div id="email-field" hidden>
+          <label for="auth-email">Почта</label>
+          <input id="auth-email" type="email" autocomplete="email" maxlength="254">
+        </div>
+        <label for="auth-password">Пароль</label>
+        <input id="auth-password" type="password" required maxlength="128" autocomplete="current-password" aria-describedby="password-help">
+        <p id="password-help" class="muted small" hidden>Не меньше 8 символов, хотя бы одна буква и одна цифра.</p>
+        <div id="confirm-field" hidden>
+          <label for="auth-confirm">Повторите пароль</label>
+          <input id="auth-confirm" type="password" autocomplete="new-password" maxlength="128">
+        </div>
+        <label class="check"><input id="show-password" type="checkbox"> Показать пароль</label>
+        <label class="check"><input id="remember" type="checkbox" checked> Запомнить меня на этом устройстве</label>
+        <button id="auth-submit" class="primary full">Войти</button>
+      </form>
+    </div>
+    <div id="profile-area" hidden>
+      <div class="profile-card">
+        <span id="profile-avatar" class="avatar large" aria-hidden="true"></span>
+        <div><p id="profile-name" class="profile-name"></p><p id="profile-email" class="muted small"></p></div>
+      </div>
+      <dl class="stats">
+        <div><dt>Рейтинг</dt><dd id="stat-rating">1200</dd></div>
+        <div><dt>Победы</dt><dd id="stat-wins">0</dd></div>
+        <div><dt>Поражения</dt><dd id="stat-losses">0</dd></div>
+        <div><dt>Ничьи</dt><dd id="stat-draws">0</dd></div>
+      </dl>
+      <p id="profile-progress" class="muted small"></p>
+      <h3>Онлайн-партии</h3>
+      <p id="online-history-empty" class="muted small">Пока нет сыгранных онлайн-партий.</p>
+      <ul id="online-history" class="stack plain-list"></ul>
+      <h3>Сохранённые партии</h3>
+      <p id="saved-empty" class="muted small">Пока нет сохранённых партий.</p>
+      <ul id="saved-games" class="stack plain-list"></ul>
+      <button id="logout" class="secondary full" type="button">Выйти из аккаунта</button>
+    </div>
+    <div id="static-account" hidden>
+      <p>В демо-версии на GitHub Pages аккаунтов нет: для входа, рейтинга и сохранения партий нужен сервер Node.js с базой MongoDB.</p>
+      <p class="muted small">Запустите проект на своём компьютере по инструкции из README — там же тестовые аккаунты. Настройки доступности и решённые задачи в демо-версии сохраняются в этом браузере.</p>
+    </div>
+    <p id="account-error" class="error" role="alert" hidden></p>
+  </dialog>
+
+  <dialog id="save-dialog" aria-labelledby="save-heading">
+    <div class="dialog-heading"><h2 id="save-heading">Сохранить партию</h2><button class="icon-button close-dialog" type="button" aria-label="Закрыть сохранение">×</button></div>
+    <form id="save-form"><label for="save-title">Название партии</label><input id="save-title" required maxlength="80"><button id="save-submit" class="primary full">Сохранить</button></form>
+    <p id="save-error" class="error" role="alert" hidden></p>
+  </dialog>
+
+  <dialog id="invite-dialog" aria-labelledby="invite-title" aria-describedby="invite-text">
+    <div class="dialog-heading"><h2 id="invite-title">Приглашение на партию</h2></div>
+    <p id="invite-text"></p>
+    <div class="action-row"><button id="invite-accept" class="primary" type="button">Принять</button><button id="invite-decline" class="secondary" type="button">Отклонить</button></div>
+  </dialog>
+
+  <noscript><p class="noscript">Для шахматного приложения требуется JavaScript. Включите его в браузере.</p></noscript>
+</body>
+</html>
